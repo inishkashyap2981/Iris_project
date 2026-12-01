@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="title description">
+  <title id="title">IRIS Knowledge Graph prototype architecture</title>
+  <desc id="description">Diagram of deterministic synthetic document ingestion, optional disabled AI candidate generation, validation and human review, SQLite graph storage, and application retrieval and UI.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+      .title { font-size: 25px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #475569; }
+      .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 14; }
+      .zone-title { font-size: 14px; font-weight: 700; fill: #334155; }
+      .node { stroke-width: 1.5; rx: 10; }
+      .node-title { font-size: 15px; font-weight: 650; }
+      .node-text { font-size: 12px; fill: #334155; }
+      .implemented { fill: #eff6ff; stroke: #2563eb; }
+      .planned { fill: #fff7ed; stroke: #ea580c; stroke-dasharray: 6 4; }
+      .review { fill: #fef2f2; stroke: #dc2626; }
+      .storage { fill: #f0fdf4; stroke: #16a34a; }
+      .line { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
+      .optional { fill: none; stroke: #ea580c; stroke-width: 2; stroke-dasharray: 7 5; marker-end: url(#arrow); }
+      .label { font-size: 11px; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="1200" height="690" fill="#ffffff"/>
+  <text x="42" y="46" class="title">IRIS Knowledge Graph Assistant</text>
+  <text x="42" y="72" class="subtitle">Current local prototype (solid blue/green) and explicitly optional production capability (dashed orange)</text>
+
+  <rect x="34" y="112" width="1132" height="126" class="zone"/>
+  <text x="54" y="139" class="zone-title">DETERMINISTIC DOCUMENT PROCESSING - IMPLEMENTED</text>
+  <rect x="60" y="158" width="220" height="60" class="node implemented"/>
+  <text x="78" y="183" class="node-title">Seeded Markdown or DOCX</text>
+  <text x="78" y="202" class="node-text">Browser upload replaces active corpus</text>
+  <rect x="350" y="158" width="300" height="60" class="node implemented"/>
+  <text x="368" y="183" class="node-title">Parse text and hash sources</text>
+  <text x="368" y="202" class="node-text">Curated seed or DOCX paragraphs/tables</text>
+  <rect x="760" y="158" width="360" height="60" class="node planned"/>
+  <text x="778" y="183" class="node-title">AI candidate extraction (optional)</text>
+  <text x="778" y="202" class="node-text">Not enabled; no runtime LLM calls</text>
+  <path d="M280 188 H345" class="line"/>
+
+  <rect x="34" y="270" width="1132" height="142" class="zone"/>
+  <text x="54" y="297" class="zone-title">VALIDATION AND HUMAN REVIEW</text>
+  <rect x="350" y="316" width="300" height="68" class="node implemented"/>
+  <text x="368" y="342" class="node-title">Validate source text + provenance</text>
+  <text x="368" y="363" class="node-text">Uploaded files do not get AI extraction</text>
+  <rect x="760" y="316" width="300" height="68" class="node review"/>
+  <text x="778" y="342" class="node-title">Human review queue</text>
+  <text x="778" y="363" class="node-text">Flags conflicts / low confidence</text>
+  <path d="M500 218 V310" class="line"/>
+  <path d="M910 218 V278 H650 V310" class="optional"/>
+  <text x="796" y="272" class="label">candidate suggestions only</text>
+  <path d="M650 350 H755" class="line"/>
+  <text x="668" y="340" class="label">needs_review</text>
+  <text x="778" y="401" class="label">Approve/reject actions are not implemented</text>
+
+  <rect x="34" y="442" width="1132" height="200" class="zone"/>
+  <text x="54" y="469" class="zone-title">GRAPH STORAGE AND USER EXPERIENCE - IMPLEMENTED</text>
+  <rect x="100" y="500" width="330" height="90" class="node storage"/>
+  <text x="120" y="529" class="node-title">SQLite knowledge graph</text>
+  <text x="120" y="551" class="node-text">Documents, passages, entities, relationships</text>
+  <text x="120" y="571" class="node-text">Passage provenance, version, confidence, status</text>
+  <rect x="540" y="500" width="250" height="90" class="node implemented"/>
+  <text x="560" y="529" class="node-title">Keyword retrieval</text>
+  <text x="560" y="551" class="node-text">Evidence-backed response assembly</text>
+  <text x="560" y="571" class="node-text">No semantic/vector search</text>
+  <rect x="880" y="500" width="240" height="90" class="node implemented"/>
+  <text x="898" y="529" class="node-title">Streamlit application</text>
+  <text x="898" y="551" class="node-text">Grounded Q&amp;A, graph, traceability</text>
+  <text x="898" y="571" class="node-text">Onboarding, exceptions</text>
+  <path d="M500 384 V430 H265 V495" class="line"/>
+  <path d="M430 545 H535" class="line"/>
+  <path d="M790 545 H875" class="line"/>
+  <path d="M265 590 V615 H1000 V595" class="line"/>
+  <text x="565" y="613" class="label">graph data feeds traceability and views</text>
+
+  <rect x="54" y="654" width="14" height="14" class="node implemented"/>
+  <text x="76" y="666" class="label">Implemented</text>
+  <rect x="190" y="654" width="14" height="14" class="node planned"/>
+  <text x="212" y="666" class="label">Optional production extension</text>
+</svg>
